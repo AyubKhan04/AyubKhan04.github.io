@@ -221,7 +221,7 @@ const LINKS={
   forge:{live:'',github:''},
   f1:{live:'',github:''},
   cv:'Ayub_Khan_Resume.pdf',
-  goatcounter:'',   // GoatCounter code, e.g. 'ayubkhan' for ayubkhan.goatcounter.com (leave empty to turn analytics off)
+  counter:'https://hits.sh/ayubkhan04.github.io.svg',   // free visit counter, no signup or cookies (leave empty to turn it off)
   email:'ayubmkkhan1@gmail.com',
   linkedin:'https://www.linkedin.com/in/ayub-khan-02060730b',
   github:'https://github.com/AyubKhan04'
@@ -981,7 +981,7 @@ function openClassic(){$('intro').classList.remove('on');if(!$('backTown'))build
 function closeClassic(){document.body.classList.remove('classic');if(IS_PHONE){history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);return}if(phase==='intro'){$('intro').classList.add('on');setTimeout(()=>$('wakeBtn').focus(),30)}history.replaceState(null,'',location.pathname+location.search);fit();c.focus({preventScroll:true})}
 $('classicBtn').onclick=openClassic;$('hireBtn').onclick=openHire;$('introHire').onclick=openHire;$('musicBtn').onclick=toggleMusic;
 $('badgeBtn').onclick=()=>{if(D.on||phase!=='play')return;openPanel({title:'🏅 Achievement Badges',panel:htmlBadges})};updBadges();
-if(LINKS.goatcounter){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=`https://${LINKS.goatcounter}.goatcounter.com/count`;document.head.appendChild(g)}
+if(LINKS.counter&&/github\.io$/.test(location.hostname)){const hc=new Image();hc.referrerPolicy='no-referrer';hc.src=LINKS.counter}
 $('skip').addEventListener('click',e=>{e.preventDefault();openClassic()});
 
 /* ============================================================

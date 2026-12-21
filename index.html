@@ -174,7 +174,7 @@ body.classic #classic{display:block}
       <div id="quest" class="px" aria-live="polite"><span id="qtext">Met 0/12</span><span id="pips" aria-hidden="true"></span></div>
       <button class="btn" id="sleepBtn" title="Replay the wake-up intro">💤 Intro</button>
       <button class="btn" id="themeBtn" aria-label="Village time, follows Chennai (IST)">🕗 Time</button><button class="btn" id="modeBtn" aria-label="Switch between day and night mode">🌙 Night mode</button>
-      <button class="btn" id="badgeBtn" title="Achievement badges">🏅 0/8</button><button class="btn" id="musicBtn" aria-pressed="false" title="Soothing lofi music, made live in your browser">🔇 Lofi off</button>
+      <button class="btn" id="badgeBtn" title="Achievement badges">🏅 0/8</button><button class="btn" id="musicBtn" aria-pressed="true" title="Soothing lofi music, made live in your browser">🎧 Lofi on</button>
       <button class="btn" id="classicBtn">📄 Classic view</button>
       <button class="btn main" id="hireBtn" title="Jump straight to projects and contact">💼 Hiring?<span class="long"> Skip to the good part</span></button>
     </div>
@@ -813,35 +813,66 @@ function updBadges(){const b=$('badgeBtn');if(b)b.textContent=`🏅 ${earned.siz
 function earn(id){if(earned.has(id)||!BADGES.some(x=>x[0]===id))return;if(id==='hire')return;earned.add(id);store.set('apt-badges',[...earned]);updBadges();const B=BADGES.find(x=>x[0]===id);bq.push(`🏅 BADGE UNLOCKED<br><span style="font-family:VT323,monospace;font-size:22px">${B[1]} ${B[2]}: ${B[3]}</span>`);if(bq.length===1)setTimeout(nextBadge,700)}
 function nextBadge(){if(!bq.length)return;toast(bq[0],3000);setTimeout(()=>{bq.shift();nextBadge()},3300)}
 const htmlBadges=()=>`<p>Collect them all while you explore. ${earned.size} of ${BADGES.length} unlocked.</p><div class="achvs">${BADGES.map(([id,ic,n,d])=>`<div class="achv${earned.has(id)?' got':''}"><div class="bi" aria-hidden="true">${earned.has(id)?ic:'🔒'}</div><div><b>${n}</b><br><span>${earned.has(id)?d:'Locked: keep exploring!'}</span></div></div>`).join('')}</div>`;
-/* ---------- original lofi music, generated live in code (starts muted) ---------- */
-const MUS={ac:null,on:false,beat:0,next:0,timer:0,out:null,crk:null};
-const BPM=72,BEAT=60/BPM;
-const PROG=[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59],[53,57,60,64],[52,55,59,62],[50,53,57,62],[55,59,62,65]];
+/* ---------- original lofi music: 10 tracks generated live in code, a random one each visit ---------- */
+const MUS={ac:null,on:false,want:true,beat:0,next:0,timer:0,out:null,trk:null,ti:-1,bars:0};
+const QV={M7:[0,4,7,11],m7:[0,3,7,10],d7:[0,4,7,10],M9:[4,7,11,14],m9:[3,7,10,14],m11:[3,7,10,17],s4:[0,5,7,10],M6:[0,4,7,9],h7:[0,3,6,10]};
+const C_=(r,q)=>({r,n:QV[q].map(x=>r+x)});
+// [name, bpm, chords, cutoff, keys sound, chord rhythm, drum feel, melody density, swing, seed]
+const TRACKS=[
+  ['Chai at Dusk',72,[C_(53,'M7'),C_(52,'m7'),C_(50,'m7'),C_(48,'M7')],1700,'rhodes','whole','lazy',.45,.58,11],
+  ['Marina Breeze',80,[C_(51,'M9'),C_(50,'m7'),C_(48,'m9'),C_(55,'d7')],1900,'pluck','stab','boom',.35,.56,23],
+  ['Monsoon Window',68,[C_(57,'m9'),C_(53,'M7'),C_(55,'d7'),C_(52,'m7')],1350,'pad','whole','half',.3,.6,37],
+  ['Late Night Commit',76,[C_(50,'m9'),C_(55,'d7'),C_(48,'M9'),C_(57,'m7')],1600,'rhodes','arp','lazy',.25,.57,41],
+  ['Filter Coffee',84,[C_(55,'M7'),C_(52,'m9'),C_(57,'m7'),C_(50,'d7')],2100,'pluck','stab','boom',.5,.55,53],
+  ['Rickshaw in the Rain',70,[C_(52,'m11'),C_(57,'s4'),C_(50,'M7'),C_(55,'M6')],1450,'pad','arp','brush',.35,.6,67],
+  ['Pigeon Park',78,[C_(48,'M9'),C_(57,'m7'),C_(53,'M7'),C_(55,'s4')],1800,'rhodes','stab','boom',.4,.56,71],
+  ['Lantern Glow',66,[C_(54,'m9'),C_(49,'M7'),C_(52,'m7'),C_(57,'d7')],1300,'pad','whole','half',.4,.62,83],
+  ['Sunday Dataset',74,[C_(53,'m9'),C_(58,'d7'),C_(51,'M9'),C_(50,'h7'),C_(55,'d7'),C_(48,'m9'),C_(53,'s4'),C_(53,'m7')],1650,'rhodes','whole','lazy',.35,.58,97],
+  ['Midnight Train to Madras',82,[C_(57,'m7'),C_(55,'M6'),C_(53,'M9'),C_(52,'d7')],1550,'pluck','arp','brush',.3,.57,101]
+].map(([name,bpm,prog,lp,snd,rhy,drm,mel,sw,seed])=>{let a=seed*2654435761>>>0;const rnd=()=>(a=(a*1664525+1013904223)>>>0)/4294967296;
+  const motif=[...Array(8)].map(()=>rnd()<mel?(rnd()*5|0):-1);return{name,bpm,prog,lp,snd,rhy,drm,sw,motif}});
 const hz=n=>440*Math.pow(2,(n-69)/12);
+function pickTrack(){let i;const last=store.get('apt-track',-1);do{i=Math.random()*TRACKS.length|0}while(i===last||i===MUS.ti);MUS.ti=i;store.set('apt-track',i);MUS.trk=TRACKS[i];MUS.bars=0;if(MUS.bus)MUS.bus.frequency.setTargetAtTime(MUS.trk.lp,MUS.ac.currentTime,1)}
 function lofiInit(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;const ac=MUS.ac=new AC();
   const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1700;lp.Q.value=0.4;const out=MUS.out=ac.createGain();out.gain.value=0;lp.connect(out);out.connect(ac.destination);MUS.bus=lp;
   // vinyl crackle bed
   const nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++){const r=Math.random();d[i]=(r<0.0009?(Math.random()*2-1)*0.9:0)+(Math.random()*2-1)*0.012}
   const src=ac.createBufferSource();src.buffer=nb;src.loop=true;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;const cg=ac.createGain();cg.gain.value=0.5;src.connect(hp);hp.connect(cg);cg.connect(out);src.start();
-  MUS.noise=ac.createBuffer(1,ac.sampleRate*0.5,ac.sampleRate);const nd=MUS.noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;return true}
-function keys_(f,t,dur,vol){const ac=MUS.ac;[0,-7,6].forEach((det,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=i?'sine':'triangle';o.frequency.value=f;o.detune.value=det;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*(i?0.5:1),t+0.06);g.gain.exponentialRampToValueAtTime(vol*0.35,t+0.6);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+dur+0.1)})}
-function kick(t){const ac=MUS.ac,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(42,t+0.16);g.gain.setValueAtTime(0.32,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.35);o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+0.4)}
+  MUS.noise=ac.createBuffer(1,ac.sampleRate*0.5,ac.sampleRate);const nd=MUS.noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;if(!MUS.trk)pickTrack();lp.frequency.value=MUS.trk.lp;return true}
+function keys_(f,t,dur,vol){const ac=MUS.ac,snd=MUS.trk.snd,atk=snd==='pad'?0.35:snd==='pluck'?0.01:0.06,dec=snd==='pluck'?0.25:0.6;
+  [0,-7,6].forEach((det,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=i?'sine':(snd==='pad'?'sawtooth':'triangle');o.frequency.value=f;o.detune.value=det+(snd==='pad'?i*4:0);const v=vol*(i?0.5:(snd==='pad'?0.35:1));
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+atk);g.gain.exponentialRampToValueAtTime(v*0.35,t+atk+dec);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+dur+0.1)})}
+function kick(t,v=0.32){const ac=MUS.ac,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(42,t+0.16);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.35);o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+0.4)}
 function noiseHit(t,type,f,vol,dur){const ac=MUS.ac,s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=MUS.noise;fl.type=type;fl.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(MUS.out);s.start(t);s.stop(t+dur+0.05)}
 function bass(n,t,dur){const ac=MUS.ac,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=hz(n);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.16,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+dur+0.05)}
-function lofiTick(){const ac=MUS.ac;while(MUS.next<ac.currentTime+0.35){const b=MUS.beat,bar=(b/4|0)%PROG.length,bb=b%4,t=MUS.next,ch=PROG[bar];
-  if(bb===0)ch.forEach((n,i)=>keys_(hz(n),t+i*0.025,BEAT*4.2,0.035));
-  if(bb===0)bass(ch[0]-12,t,BEAT*1.6);if(bb===2)bass(ch[0]-12,t,BEAT*0.9);if(bb===2&&b%8===6)bass(ch[2]-12,t+BEAT*0.5*1.16,BEAT*0.6);
-  if(bb===0||(bb===2&&Math.random()<0.6))kick(t);if(bb===2&&Math.random()<0.4)kick(t+BEAT*0.58);
-  if(bb===1||bb===3)noiseHit(t,'bandpass',1700,0.11,0.18);
-  noiseHit(t,'highpass',7000,0.022,0.05);noiseHit(t+BEAT*0.58,'highpass',7000,0.016,0.04);
-  if(Math.random()<0.45){const sc=[ch[1]+12,ch[2]+12,ch[3]+12,ch[0]+24];keys_(hz(sc[Math.random()*sc.length|0]),t+(Math.random()<0.5?0:BEAT*0.58),BEAT*1.6,0.022)}
-  MUS.next+=BEAT;MUS.beat++}}
-function toggleMusic(){const btn=$('musicBtn');if(!MUS.ac&&!lofiInit()){toast('Music isn\u2019t supported in this browser.');return}
-  const ac=MUS.ac;MUS.on=!MUS.on;
-  if(MUS.on){ac.resume();MUS.next=ac.currentTime+0.1;MUS.timer=setInterval(lofiTick,90);MUS.out.gain.cancelScheduledValues(ac.currentTime);MUS.out.gain.setValueAtTime(MUS.out.gain.value,ac.currentTime);MUS.out.gain.linearRampToValueAtTime(0.55,ac.currentTime+2.5)}
+function lofiTick(){const ac=MUS.ac;while(MUS.next<ac.currentTime+0.35){const T_=MUS.trk,BEAT=60/T_.bpm,off=BEAT*(T_.sw*2-0.5)*0.5+BEAT*0.25,b=MUS.beat,bar=(b/4|0)%T_.prog.length,bb=b%4,t=MUS.next,C=T_.prog[bar],ch=C.n,root=C.r>55?C.r-12:C.r;
+  // chords
+  if(T_.rhy==='whole'&&bb===0)ch.forEach((n,i)=>keys_(hz(n),t+i*0.025,BEAT*4.2,0.035));
+  if(T_.rhy==='stab'){if(bb===0)ch.forEach((n,i)=>keys_(hz(n),t+i*0.015,BEAT*1.4,0.034));if(bb===1)ch.forEach((n,i)=>keys_(hz(n),t+off+i*0.015,BEAT*2.2,0.028))}
+  if(T_.rhy==='arp'){if(bb===0)ch.forEach(n=>keys_(hz(n),t,BEAT*4,0.014));keys_(hz(ch[(bb*2)%4]+12),t,BEAT*0.9,0.022);keys_(hz(ch[(bb*2+1)%4]+12),t+off,BEAT*0.9,0.018)}
+  // bass
+  if(bb===0)bass(root-12,t,BEAT*1.6);if(bb===2)bass(root-12,t,BEAT*0.9);if(bb===2&&b%8===6)bass(ch[2]-12-(ch[2]>60?12:0),t+off,BEAT*0.6);
+  // drums
+  const dm=T_.drm,kv=dm==='brush'?0.2:0.32;
+  if(bb===0||(dm!=='half'&&bb===2&&Math.random()<0.6))kick(t,kv);if(dm!=='half'&&bb===2&&Math.random()<0.4)kick(t+off,kv);if(dm==='lazy'&&bb===3&&Math.random()<0.3)kick(t+off,kv*0.8);
+  if(dm==='half'?bb===2:(bb===1||bb===3))noiseHit(t,'bandpass',dm==='brush'?2600:1700,dm==='brush'?0.06:0.11,dm==='brush'?0.25:0.18);
+  noiseHit(t,'highpass',7000,dm==='brush'?0.016:0.022,0.05);noiseHit(t+off,'highpass',7000,0.016,0.04);
+  // melody: each track has its own little motif, with a few random variations
+  const sc=[ch[1]+12,ch[2]+12,ch[3]+12,ch[0]+24,ch[1]+24].map(n=>n>84?n-12:n);
+  [0,1].forEach(h=>{const m=T_.motif[bb*2+h];if(m>=0&&Math.random()>0.15)keys_(hz(sc[Math.random()<0.2?(Math.random()*5|0):m]),t+(h?off:0),BEAT*1.5,0.022)});
+  MUS.next+=BEAT;MUS.beat++;
+  if(MUS.beat%4===0){MUS.bars++;if(MUS.bars>=48&&MUS.beat%(T_.prog.length*4)===0){pickTrack();MUS.beat=0;if(phase==='play'&&!D.on)toast(`🎧 Now playing: ${MUS.trk.name}`,2600)}}}}
+function setMusicBtn(){const btn=$('musicBtn');btn.textContent=MUS.want?'🎧 Lofi on':'🔇 Lofi off';btn.setAttribute('aria-pressed',MUS.want);btn.title=MUS.trk?`Now playing: ${MUS.trk.name} (original lofi, made live in your browser)`:'Soothing lofi music, made live in your browser'}
+function applyMusic(){if(MUS.want===MUS.on)return;if(!MUS.ac&&!lofiInit()){MUS.want=false;setMusicBtn();return}
+  const ac=MUS.ac;MUS.on=MUS.want;
+  if(MUS.on){ac.resume();MUS.next=ac.currentTime+0.1;clearInterval(MUS.timer);MUS.timer=setInterval(lofiTick,90);MUS.out.gain.cancelScheduledValues(ac.currentTime);MUS.out.gain.setValueAtTime(MUS.out.gain.value,ac.currentTime);MUS.out.gain.linearRampToValueAtTime(0.55,ac.currentTime+2.5)}
   else{clearInterval(MUS.timer);MUS.out.gain.cancelScheduledValues(ac.currentTime);MUS.out.gain.setValueAtTime(MUS.out.gain.value,ac.currentTime);MUS.out.gain.linearRampToValueAtTime(0,ac.currentTime+0.6);setTimeout(()=>{if(!MUS.on)ac.suspend()},700)}
-  btn.textContent=MUS.on?'🎧 Lofi on':'🔇 Lofi off';btn.setAttribute('aria-pressed',MUS.on)}
+  setMusicBtn()}
+function toggleMusic(){MUS.want=!MUS.want;applyMusic()}
+pickTrack();
+// browsers only allow sound after the visitor's first click or key press, so the music starts then
+function firstGesture(){if(document.body.classList.contains('phone'))return;removeEventListener('pointerdown',firstGesture,true);removeEventListener('keydown',firstGesture,true);applyMusic()}
+addEventListener('pointerdown',firstGesture,true);addEventListener('keydown',firstGesture,true);
 document.addEventListener('visibilitychange',()=>{if(!MUS.ac||!MUS.on)return;if(document.hidden)MUS.ac.suspend();else MUS.ac.resume()});
 /* ---------- Chennai monsoon showers, now and then ---------- */
 const RAIN={on:false,t:0,dur:0,k:0,next:70+Math.random()*80,drops:[]};
@@ -1027,7 +1058,7 @@ function update(dt,t){
     if(phase==='waking'&&phT>2.1){phase='exit';phT=0;ay.x=96;ay.y=84;ay.dir='down';ay.follow=false;ay.lines=ay.lines1;trail.length=0;PL.x=6;PL.y=124;PL.dir='right';cam.init=0}
     if(phase==='exit'){$('hint').textContent='Good morning, Ayub!';ay.moving=true;ay.anim=(ay.anim||0)+dt*8;
       if(ay.y<108){ay.y=Math.min(108,ay.y+40*dt);ay.dir='down'}else if(ay.x<120){ay.x=Math.min(120,ay.x+40*dt);ay.dir='right'}else{ay.moving=false;ay.dir='down';if(phT>2.4){phase='arrive';phT=0}}}
-    if(phase==='arrive'){$('hint').textContent='A traveller arrives in the village\u2026';if(PL.x<100){PL.x=Math.min(100,PL.x+80*dt);PL.dir='right';PL.moving=true;PL.anim+=dt*11}else{PL.moving=false;PL.anim=0;PL.dir='right';if(phT>0.4){phase='play';busy=false;if(!store.get('apt-lofi-tip',false)){store.set('apt-lofi-tip',true);setTimeout(()=>{if(!MUS.on&&!D.on)toast('🎧 Tip: turn on the lofi music in the top bar',3200)},16000)}ay.wave=1.4;setTimeout(()=>talk(ay),300)}}}
+    if(phase==='arrive'){$('hint').textContent='A traveller arrives in the village\u2026';if(PL.x<100){PL.x=Math.min(100,PL.x+80*dt);PL.dir='right';PL.moving=true;PL.anim+=dt*11}else{PL.moving=false;PL.anim=0;PL.dir='right';if(phT>0.4){phase='play';busy=false;setTimeout(()=>{if(MUS.on)toast(`🎧 Now playing: ${MUS.trk.name}`,2600)},900);ay.wave=1.4;setTimeout(()=>talk(ay),300)}}}
     if(phase==='gohome'){$('hint').textContent='Heading to Ayub\u2019s house\u2026';
       if(go.stage===0){const p=go.pts[go.i];PL.moving=true;PL.anim+=dt*10;if(stepTo(PL,p[0],p[1],85*dt))go.i++;
         const lt=trail[trail.length-1];if(!lt||Math.hypot(lt[0]-PL.x,lt[1]-PL.y)>0.8){trail.push([PL.x,PL.y]);if(trail.length>14)trail.shift()}

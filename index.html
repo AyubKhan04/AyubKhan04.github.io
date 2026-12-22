@@ -768,7 +768,7 @@ const NPCS=[
  {id:'ayub',name:'Ayub',where:'your guide',tx:7,ty:6,look:AYUB,
   lines:[['n','Hey there, traveller! I\u2019m Ayub. Welcome to my little village.'],
    ['n','Walk with the arrow keys or WASD and press E to talk. On a phone, just tap where you want to go.'],
-   ['n','My friends around the village each know a part of my story. My projects live in the Projects District to the south!'],
+   ['n','My friends around the village each know a part of my story. My projects live in the Projects District to the south! Walk all the way down to see OutbreakRoots, my newest build, under construction.'],
    ['n','I\u2019ll tag along and show you around. Stop and press E near me whenever you need me.'],
    ['c','But first, want to come inside my house and see what I\u2019m planning next?']],
   title:'👋 Welcome to Ayub\u2019s Town',
@@ -782,6 +782,7 @@ const NPCS=[
    ['n','Once upon a time, a curious boy named Ayub studied Artificial Intelligence and Data Science at the Madras Institute of Technology, Anna University. He graduates in 2026.'],
    ['n','He taught machines to listen and talk. First as an AI/ML intern at Harpy Aerospace, then by building his very own AI Mock Interview Platform.'],
    ['n','These days he QA-tests AI voice agents at Zudu AI, in English, Hindi and Tamil.'],
+   ['n','And in his spare hours he\u2019s building OutbreakRoots, an AI that learns why and where outbreaks happen across India. You can see the site at the far south of the Projects District.'],
    ['n','Every {thing} up there is a bug he caught, I think. Here\u2019s the whole story, dear.']],
   title:'👵 About Ayub',panel:htmlAbout},
  {id:'quest',name:'The Quest Keeper',where:'Notice Board',tx:20,ty:5,look:LOOKS.quest,
@@ -799,7 +800,7 @@ const NPCS=[
   lines:[['n','Got a letter for Ayub, traveller? All his mail goes through me.'],['n','For anything at all, email him at ayubmkkhan1@gmail.com. That\u2019s the quickest way, and he replies fast!'],['n','Here\u2019s where to reach him. You can grab his CV as well.']],
   title:'📮 Post Office: Contact',panel:htmlContact},
  {id:'mech',name:'The Mechanic',where:'Garage',tx:9,ty:31,look:LOOKS.mech,
-  lines:[['n','Hard hats on, traveller! Ayub\u2019s garage is still under construction.'],['n','He\u2019s building something called Forge Your Bike in here. It\u2019s coming soon!'],['n','No peeking under the tarp. Check back later.']],
+  lines:[['n','Hard hats on, traveller! Ayub\u2019s garage is still under construction.'],['n','He\u2019s building something called Forge Your Bike in here. It\u2019s coming soon!'],['n','No peeking under the tarp. Check back later.'],['n','If you want to see a build in progress, head further south. The OutbreakRoots site is busy!']],
   title:'🚧 The Garage: Coming Soon',panel:htmlForge},
  {id:'engineer',name:'The Site Engineer',where:'OutbreakRoots Site',tx:17,ty:44,look:LOOKS.engineer,
   lines:[['n','Hard hats on, traveller! This is the OutbreakRoots site, Ayub\u2019s next big build.'],['n','Every week India publishes outbreak reports as PDFs. That conveyor will feed them in, and an AI will work out why and where each outbreak happened.'],['n','Weddings, temple feasts, school meals, a dodgy water tank like that one. Vector search will even spot brand-new patterns.'],['n','The blueprint\u2019s done and it\u2019s under construction now. Here\u2019s the plan.']],
@@ -1071,7 +1072,7 @@ function buildClassic(){$('classic').innerHTML=`
   <nav aria-label="Sections"><a href="#c-about">About</a><a href="#c-projects">Projects</a><a href="#c-exp">Experience</a><a href="#c-skills">Skills</a><a href="#c-levels">Levels</a><a href="#c-contact">Contact</a></nav>
 </header>
 <section id="c-about"><h2>About</h2>${htmlAbout()}</section>
-<section id="c-hire"><h2>💼 For recruiters</h2><p>Open to <b>Data Analyst</b> and <b>AI Engineer</b> roles · Chennai · B.Tech AI &amp; Data Science, MIT Anna University (2026).</p><p>SQL · Python · Power BI · LLM applications · automated testing. Two deployed AI products plus LeadLine and F1 analytics.</p><div class="btns"><a class="btn main" href="mailto:${LINKS.email}?subject=Role%20for%20Ayub">✉️ ${LINKS.email}</a><a class="btn" href="${LINKS.cv}" download>📄 Download CV</a><a class="btn" href="${LINKS.linkedin}" target="_blank" rel="noopener">💼 LinkedIn</a></div></section>
+<section id="c-hire"><h2>💼 For recruiters</h2><p>Open to <b>Data Analyst</b> and <b>AI Engineer</b> roles · Chennai · B.Tech AI &amp; Data Science, MIT Anna University (2026).</p><p>SQL · Python · Power BI · LLM applications · automated testing. Two deployed AI products plus LeadLine and F1 analytics, with OutbreakRoots, an AI outbreak-data pipeline, under construction.</p><div class="btns"><a class="btn main" href="mailto:${LINKS.email}?subject=Role%20for%20Ayub">✉️ ${LINKS.email}</a><a class="btn" href="${LINKS.cv}" download>📄 Download CV</a><a class="btn" href="${LINKS.linkedin}" target="_blank" rel="noopener">💼 LinkedIn</a></div></section>
 <section id="c-projects"><h2>Projects</h2>${htmlProjects()}</section>
 <section id="c-exp"><h2>Experience</h2>${htmlExp()}</section>
 <section id="c-skills"><h2>Skills</h2>${SKILLS.map(s=>`<h3 style="margin-top:12px">${s.cat}</h3><div class="chips">${s.items.map(i=>`<span>${i}</span>`).join('')}</div>`).join('')}</section>

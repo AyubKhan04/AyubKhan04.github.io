@@ -415,9 +415,9 @@ lights.push({x:408,y:598,r:22},{x:322,y:648,r:24});
 objs.push({sy:42*T+10,draw:t=>drawPlanBoard(t)});
 function drawPlanBoard(t){const x=8*T+4,y=40*T+2,w=56,h=28;P(x+6,y+h,3,12,'#6b4226');P(x+w-9,y+h,3,12,'#6b4226');P(x+2,y+h+10,w,3,'rgba(0,0,0,.15)');
   P(x-1,y-1,w+2,h+2,'#3a2c4a');P(x,y,w,h,'#1f4e79');P(x+1,y+1,w-2,1,'#2f6aa3');
-  // blueprint grid + the 12 build phases: plan ready, the rest still to build
-  for(let i=0;i<12;i++){const cx=x+4+(i%6)*8+(i>5?0:0),cy=y+5+(i/6|0)*10;P(cx,cy,6,6,i===0?'#66bb6a':'#90a4ae');P(cx+1,cy+1,4,4,i===0?'#43a047':'#1f4e79');if(i===0){P(cx+1,cy+3,1,1,'#fff');P(cx+2,cy+4,1,1,'#fff');P(cx+3,cy+2,1,2,'#fff');P(cx+4,cy+1,1,1,'#fff')}
-    if(i===1&&Math.sin(t*4)>0)P(cx+1,cy+1,4,4,'#ffb300')}
+  // blueprint grid + the 12 build phases: none built yet, the first (setup) blinks as next
+  for(let i=0;i<12;i++){const cx=x+4+(i%6)*8,cy=y+5+(i/6|0)*10;P(cx,cy,6,6,'#90a4ae');P(cx+1,cy+1,4,4,'#1f4e79');
+    if(i===0&&Math.sin(t*4)>0)P(cx+1,cy+1,4,4,'#ffb300')}
   P(x+4,y+h-4,w-8,1,'#90caf9')}
 function drawOutbreak(B,t,n){const x=B.x*T,y=B.y*T,w=B.w*T,h=B.h*T;
   P(x+2,y+h-2,w+2,4,'rgba(0,0,0,.18)');

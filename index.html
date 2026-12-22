@@ -219,6 +219,7 @@ const LINKS={
   rupee:{live:'https://rupeeplan.vercel.app',github:'https://github.com/AyubKhan04/RupeePlan'},
   leadline:{live:'https://leadline---credit-stress-radar-8avhl3wzgvqketc4p37fwt.streamlit.app/',github:'https://github.com/AyubKhan04/LeadLine---credit-stress-radar'},
   forge:{live:'',github:''},
+  outbreak:{live:'',github:''},
   f1:{live:'',github:''},
   cv:'Ayub_Khan_Resume.pdf',
   counter:'https://hits.sh/ayubkhan04.github.io.svg',   // free visit counter, no signup or cookies (leave empty to turn it off)
@@ -246,6 +247,9 @@ const PROJECTS=[
   {key:'leadline',name:'LeadLine: Credit Stress Radar',status:'Deployed',cls:'b-live',
    points:['Early-warning system for household credit stress in Tamil Nadu','District-level 0–100 stress index from public signals: gold loan auctions, loan app complaints, search trends, rainfall and gold prices','Risk score API and a map dashboard','AI credit notes in Tamil, English and other Indian languages'],
    tech:['Python','Streamlit','APIs','LLMs']},
+  {key:'outbreak',name:'OutbreakRoots',status:'Under construction',cls:'b-soon',soon:1,
+   points:['Turns India\u2019s weekly IDSP outbreak reports into a clean dataset of why and where outbreaks happen: weddings, religious gatherings, mid-day meals, water sources and more','A local AI model labels each outbreak\u2019s setting, suspected source and response, with a confidence score and the exact supporting words','Vector search finds similar outbreaks by meaning, flags duplicates and spots new outbreak patterns each week','Runs every Monday on GitHub Actions as a 9-step LangGraph agent workflow, with rule checks, a 200-comment gold test set and a weekly report','Built to cost \u20b90: free GitHub compute, open models on CPU and public data'],
+   tech:['Python','LangGraph','Ollama','sentence-transformers','FAISS','DuckDB','pdfplumber','HDBSCAN','GitHub Actions','pytest']},
   {key:'forge',name:'Forge Your Bike',status:'Coming soon',cls:'b-soon',soon:1,
    points:['A new build is under wraps in the garage. Check back soon!'],tech:[]},
   {key:'f1',name:'F1 Data Analytics Dashboards',status:'Complete',cls:'b-done',
@@ -303,9 +307,12 @@ const REPOS=[
 const htmlRepos=()=>REPOS.map(([n,d,l])=>`<div class="card"><div class="row"><h3>${n.replace(/---/,' · ')}</h3><span class="badge b-done">${l.toUpperCase()}</span></div><p style="margin:6px 0 8px">${d}</p><div class="btns">${linkBtn('https://github.com/AyubKhan04/'+n,'💻 Open repo',1)}</div></div>`).join('')+`<div class="btns" style="margin-top:12px">${linkBtn(LINKS.github,'🐙 All repos on GitHub')}</div>`;
 const htmlForge=()=>projCard(PROJECTS.find(p=>p.key==='forge'))+`<p class="when">The mechanic won’t say more yet. 🔧</p>`;
 const htmlF1=()=>projCard(PROJECTS.find(p=>p.key==='f1'));
+const OB_STEPS=['Collect','Extract','Embed','Label','Validate','Find patterns','Analyse','Write report','Review'];
+const htmlOutbreak=()=>projCard(PROJECTS.find(p=>p.key==='outbreak'))+`<div class="card"><h3>\u{1F3D7}\uFE0F The weekly pipeline, once it\u2019s built</h3><p class="when">${OB_STEPS.map((x,i)=>`${i+1}. ${x}`).join(' \u2192 ')}</p><p class="when">The blueprint is ready and it\u2019s under construction now. Check back to see it go live! \u{1F477}</p></div>`;
 
 const htmlNext=()=>`<p>Pinned on the board above Ayub\u2019s desk:</p>
 <div class="quest active"><div class="qtag">🎯 NEXT QUEST</div><h3>Land a Data Analyst or AI Engineer role</h3><p class="when">Graduating 2026 from MIT, Anna University, and ready to start.</p></div>
+<div class="quest"><div class="qtag">🏗️ UNDER CONSTRUCTION</div><h3>Build OutbreakRoots</h3><p class="when">An AI pipeline that finds why and where outbreaks happen in India. Being built in the Projects District now.</p></div>
 <div class="quest"><div class="qtag">🏍️ IN THE GARAGE</div><h3>Launch Forge Your Bike</h3><p class="when">Coming soon. Watch this space!</p></div>
 <div class="quest"><div class="qtag">🛠️ KEEP BUILDING</div><h3>Build better projects in the future instead of boring ones</h3></div>
 <div class="btns" style="margin-top:12px"><button class="btn main" data-act="close">▶ Start exploring</button><a class="btn" href="mailto:${LINKS.email}">✉️ Offer a quest</a><button class="btn" data-act="classic">📄 Classic view</button></div>`;
@@ -346,7 +353,7 @@ const htmlContact=()=>`<ul class="plist contact">
 /* ============================================================
    Pixel helpers
    ============================================================ */
-const T=16,COLS=30,ROWS=40,W=COLS*T,H=ROWS*T;
+const T=16,COLS=30,ROWS=47,W=COLS*T,H=ROWS*T;
 const c=document.getElementById('c'),ctx=c.getContext('2d');let VW=480,VH=320;const cam={x:0,y:0,init:0};
 ctx.imageSmoothingEnabled=false;
 let G=ctx;
@@ -361,7 +368,7 @@ const ground=Array.from({length:ROWS},()=>Array(COLS).fill('g'));
 const solid=Array.from({length:ROWS},()=>Array(COLS).fill(false));
 const fillG=(x0,y0,x1,y1,v)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)ground[y][x]=v};
 const fillS=(x0,y0,x1,y1)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)solid[y][x]=true};
-fillG(0,7,28,8,'p');fillG(1,14,28,15,'p');fillG(14,7,15,38,'p');fillG(1,31,13,32,'p');fillG(5,25,13,25,'p');fillG(16,25,21,25,'p');fillG(5,37,13,37,'p');fillG(5,5,6,6,'p');fillG(11,9,18,13,'r');
+fillG(0,7,28,8,'p');fillG(1,14,28,15,'p');fillG(14,7,15,45,'p');fillG(6,44,25,45,'p');fillG(1,31,13,32,'p');fillG(5,25,13,25,'p');fillG(16,25,21,25,'p');fillG(5,37,13,37,'p');fillG(5,5,6,6,'p');fillG(11,9,18,13,'r');
 fillG(24,19,24,19,'g');
 
 const objs=[];      // static drawables {sy, draw(t,n)}
@@ -374,7 +381,7 @@ const addTree=(x,y)=>{trees.push([x,y]);solid[y][x]=true};
 for(let x=0;x<COLS;x++){addTree(x,0);addTree(x,ROWS-1)}
 for(let x=1;x<COLS-1;x++)if(x<14||x>15)solid[19][x]=true;
 for(let y=1;y<ROWS-1;y++){if(y<6||y>9)addTree(0,y);else solid[y][0]=true;addTree(COLS-1,y)}
-[[2,22],[11,26],[26,23],[1,29],[12,35],[17,37],[28,27],[2,35],[28,36],[10,28],[2,3],[10,3],[11,5],[18,3],[27,3],[26,5],[1,11],[9,12],[2,17],[10,18],[19,18],[28,10],[21,13],[20,2]].forEach(([x,y])=>addTree(x,y));
+[[1,40],[4,41],[2,44],[12,40],[28,40],[27,45],[1,45],[12,43],[2,22],[11,26],[26,23],[1,29],[12,35],[17,37],[28,27],[2,35],[28,36],[10,28],[2,3],[10,3],[11,5],[18,3],[27,3],[26,5],[1,11],[9,12],[2,17],[10,18],[19,18],[28,10],[21,13],[20,2]].forEach(([x,y])=>addTree(x,y));
 function drawTree(tx,ty,t){const x=tx*T,y=ty*T,sway=Math.round(Math.sin(t*1.3+tx*1.7+ty)*0.6);
   blob(x+8,y+14,8,3,'rgba(0,0,0,.18)');P(x+6,y+6,4,9,'#6b4226');P(x+6,y+6,1,9,'#55331d');
   blob(x+8+sway,y+1,9,8,'#2c6e30');blob(x+8+sway,y-1,8,7,'#3a8a3c');blob(x+6+sway,y-3,5,4,'#52a64a');P(x+4+sway,y-5,2,1,'#7cc96a')}
@@ -384,6 +391,7 @@ trees.forEach(([x,y])=>objs.push({sy:y*T+14,draw:t=>drawTree(x,y,t)}));
 const BUILD=[
   {id:'home',x:3,y:2,w:6,h:3,roof:'#7a4a2a',roofD:'#5e381f',roofL:'#94603a',wall:'#b07a45',wallD:'#8d5e32',sign:'home'},
   {id:'garage',x:3,y:27,w:6,h:4,construct:1},
+  {id:'outbreak',x:19,y:40,w:7,h:4,construct:1,outbreak:1},
   {id:'hall',x:3,y:33,w:6,h:4,roof:'#8e3b3b',roofD:'#6e2b2b',roofL:'#b04e4e',wall:'#efe6d4',wallD:'#d1c5ab',sign:'mic',office:1},
   {id:'bank',x:18,y:21,w:6,h:4,roof:'#2f7d5a',roofD:'#215c41',roofL:'#45a077',wall:'#f4efe2',wallD:'#d6ceb8',sign:'rupee',bank:1},
   {id:'radar',x:4,y:21,w:4,h:4,roof:'#455a64',roofD:'#37474f',roofL:'#607d8b',wall:'#cfd8dc',wallD:'#b0bec5',sign:'radar',dish:1},
@@ -402,6 +410,54 @@ function drawGarage(B,t){const x=B.x*T,y=B.y*T,w=B.w*T,h=B.h*T;
   [[x+w+3,y+h-6],[x+w+9,y+h-4],[x+4,y+h+1]].forEach(([cx,cy])=>{P(cx,cy-6,4,6,'#ff7043');P(cx+1,cy-6,2,1,'#fff');P(cx,cy-3,4,1,'#fff');P(cx-1,cy,6,1,'#bf360c')});
   P(x+w-14,y-16,2,24,'#ffb300');P(x+w-30,y-16,20,2,'#ffb300');P(x+w-29,y-14,1,8,'#555');P(x+w-31,y-6,5,3,'#90a4ae');
   for(let k=0;k<w;k+=6)P(x+k,y+h+2,3,1,'#ffc107'),P(x+k+3,y+h+2,3,1,'#222')}
+fillS(17,43,18,43);fillS(26,42,27,43);fillS(8,42,11,42);
+lights.push({x:408,y:598,r:22},{x:322,y:648,r:24});
+objs.push({sy:42*T+10,draw:t=>drawPlanBoard(t)});
+function drawPlanBoard(t){const x=8*T+4,y=40*T+2,w=56,h=28;P(x+6,y+h,3,12,'#6b4226');P(x+w-9,y+h,3,12,'#6b4226');P(x+2,y+h+10,w,3,'rgba(0,0,0,.15)');
+  P(x-1,y-1,w+2,h+2,'#3a2c4a');P(x,y,w,h,'#1f4e79');P(x+1,y+1,w-2,1,'#2f6aa3');
+  // blueprint grid + the 12 build phases: plan ready, the rest still to build
+  for(let i=0;i<12;i++){const cx=x+4+(i%6)*8+(i>5?0:0),cy=y+5+(i/6|0)*10;P(cx,cy,6,6,i===0?'#66bb6a':'#90a4ae');P(cx+1,cy+1,4,4,i===0?'#43a047':'#1f4e79');if(i===0){P(cx+1,cy+3,1,1,'#fff');P(cx+2,cy+4,1,1,'#fff');P(cx+3,cy+2,1,2,'#fff');P(cx+4,cy+1,1,1,'#fff')}
+    if(i===1&&Math.sin(t*4)>0)P(cx+1,cy+1,4,4,'#ffb300')}
+  P(x+4,y+h-4,w-8,1,'#90caf9')}
+function drawOutbreak(B,t,n){const x=B.x*T,y=B.y*T,w=B.w*T,h=B.h*T;
+  P(x+2,y+h-2,w+2,4,'rgba(0,0,0,.18)');
+  // tower crane behind the site, lifting an AI chip block
+  const mx=x+100;P(mx,y-42,4,46,'#f9a825');for(let k=y-40;k<y;k+=6){P(mx,k,4,1,'#c17900');P(mx+1,k+1,2,2,'#ffe082')}
+  P(x+10,y-44,w-2,3,'#f9a825');for(let k=x+12;k<x+w+6;k+=6)P(k,y-43,1,1,'#c17900');P(mx+6,y-41,10,6,'#78909c');P(mx-2,y-49,8,5,'#f9a825');
+  if(Math.sin(t*3)>0)P(mx+1,y-51,2,2,'#ff5252');
+  const sw=Math.round(Math.sin(t*0.9)*2),hx=x+86+sw;P(x+86,y-41,1,10,'#555');P(hx,y-31,1,8,'#555');P(hx-5,y-23,11,8,'#37474f');P(hx-4,y-22,9,6,'#26a69a');P(hx-2,y-21,5,4,'#e0f2f1');P(hx-1,y-20,3,2,'#26a69a');for(let k=-3;k<4;k+=2){P(hx+k,y-24,1,1,'#b0bec5');P(hx+k,y-15,1,1,'#b0bec5')}
+  // ground floor: finished lab walls
+  P(x,y+30,w,h-30,'#e8f1f2');P(x,y+h-6,w,6,'#26a69a');P(x,y+h-7,w,1,'#1b7f74');P(x,y+30,w,1,'#ffffff');
+  // left window: clusters of outbreak reports (vector search)
+  P(x+6,y+36,24,16,'#3a2c4a');P(x+7,y+37,22,14,'#102027');[[11,41,'#ef5350'],[13,43,'#ef5350'],[10,44,'#ef5350'],[20,40,'#42a5f5'],[22,42,'#42a5f5'],[19,43,'#42a5f5'],[24,47,'#ffca28'],[26,45,'#ffca28'],[14,48,'#66bb6a']].forEach(([a,b,c],i)=>P(x+a,y+b+(Math.sin(t*2+i)>0.9?-1:0),2,2,c));
+  // right window: weekly trend line
+  P(x+w-30,y+36,24,16,'#3a2c4a');P(x+w-29,y+37,22,14,'#102027');let py=0;for(let k=0;k<20;k++){const v=Math.round(5+3*Math.sin(k*0.7+t*0.8)+(k%7===3?-3:0));P(x+w-28+k,y+38+v,1,1,'#80cbc4');if(k>0&&Math.abs(v-py)>1)P(x+w-28+k,y+38+Math.min(v,py),1,Math.abs(v-py),'#80cbc4');py=v}
+  // boarded-up door with hazard tape
+  const dx=x+w/2-9;P(dx,y+38,18,h-38,'#c8a06a');for(let k=y+41;k<y+h;k+=5)P(dx,k,18,1,'#a67c45');P(dx-2,y+44,22,3,'#ffc107');for(let k=0;k<22;k+=4)P(dx-2+k,y+44,2,3,'#222');
+  // concrete slab + steel frame for the floor still being built
+  P(x-2,y+27,w+4,4,'#9e9e9e');P(x-2,y+27,w+4,1,'#bdbdbd');
+  P(x+2,y+6,w-4,21,'#37474f');P(x+2,y+6,w-4,2,'#263238');
+  [x,x+36,x+72,x+w-4].forEach(cx=>{P(cx,y+2,4,26,'#ef6c00');P(cx+1,y+2,1,26,'#ff9800')});P(x,y+2,w,4,'#ef6c00');P(x,y+3,w,1,'#ff9800');
+  P(x+4,y+16,32,11,'#e8f1f2');for(let k=x+4;k<x+36;k+=8)P(k,y+16,1,11,'#cfd8dc');
+  // OutbreakRoots logo on the finished panel: a tree with roots
+  blob(x+20,y+10,6,4,'#43a047');blob(x+18,y+9,3,2,'#66bb6a');P(x+19,y+13,2,6,'#6d4c41');P(x+16,y+18,3,1,'#6d4c41');P(x+21,y+18,4,1,'#6d4c41');P(x+15,y+19,1,2,'#6d4c41');P(x+24,y+19,1,2,'#6d4c41');P(x+19,y+19,1,3,'#6d4c41');P(x+24,y+8,2,2,'#ef5350');
+  // scaffolding with planks on the right
+  for(const sx of [x+72,x+90,x+w-2])P(sx,y-2,2,h-4,'#8d6e63');for(const sy of [y+8,y+26,y+44])P(x+70,sy,w-68,3,'#a1887f'),P(x+70,sy,w-68,1,'#c4a99a');
+  for(let k=0;k<16;k++){P(x+74+k,y+9+k,1,1,'#6d4c41');P(x+92+k,y+27+k,1,1,'#6d4c41')}
+  // PDF conveyor feeding reports into the lab
+  const cx0=x-32;P(cx0,y+h-14,32,6,'#37474f');P(cx0,y+h-14,32,1,'#546e7a');for(let k=0;k<32;k+=5)P(cx0+((k+t*14)%32|0),y+h-12,1,2,'#78909c');P(cx0+2,y+h-8,2,8,'#455a64');P(cx0+26,y+h-8,2,8,'#455a64');
+  P(x-3,y+h-24,4,12,'#263238');
+  for(let i=0;i<3;i++){const px=cx0+((t*10+i*11)%28|0);P(px,y+h-22,7,8,'#ffffff');P(px,y+h-22,7,2,'#e53935');P(px+1,y+h-18,5,1,'#bdbdbd');P(px+1,y+h-16,4,1,'#bdbdbd')}
+  P(cx0-4,y+h-20,8,10,'#eceff1');P(cx0-4,y+h-20,8,2,'#e53935');P(cx0-3,y+h-17,8,10,'#ffffff');P(cx0-3,y+h-17,8,2,'#e53935');
+  // water tank on stilts (a common outbreak source)
+  const tx=x+w+4;P(tx+2,y+30,2,34,'#6d4c41');P(tx+24,y+30,2,34,'#6d4c41');for(let k=0;k<3;k++)P(tx+2,y+38+k*9,24,1,'#8d6e63');
+  P(tx,y+10,28,22,'#4fc3f7');P(tx,y+10,28,3,'#81d4fa');P(tx,y+29,28,3,'#0288d1');P(tx+2,y+8,24,3,'#0277bd');
+  P(tx+12,y+16,4,4,'#e1f5fe');P(tx+13,y+14,2,2,'#e1f5fe');P(tx+11,y+20,6,2,'#b3e5fc');
+  const dp=(t*1.2)%1;P(tx+13,y+32+dp*20|0,2,3,'#4fc3f7');
+  // site hoarding + cones
+  for(let k=-34;k<w+30;k+=6)P(x+k,y+h+2,3,1,'#ffc107'),P(x+k+3,y+h+2,3,1,'#222');
+  [[x-8,y+h+1],[x+w+2,y+h+1]].forEach(([cx,cy])=>{P(cx,cy-6,4,6,'#ff7043');P(cx+1,cy-6,2,1,'#fff');P(cx,cy-3,4,1,'#fff');P(cx-1,cy,6,1,'#bf360c')});
+  if(n>0.4){G.globalAlpha=0.35*n;P(x+6,y+36,24,16,'#80deea');P(x+w-30,y+36,24,16,'#80deea');G.globalAlpha=1}}
 function drawBank(B,t,n){const x=B.x*T,y=B.y*T,w=B.w*T,h=B.h*T;
   P(x+2,y+h-2,w+2,4,'rgba(0,0,0,.18)');
   // stone facade
@@ -438,7 +494,7 @@ function drawOffice(B,t,n){const x=B.x*T,y=B.y*T,w=B.w*T,h=B.h*T;
   // waiting chairs + potted plant
   P(x+4,y+h+1,12,3,'#455a64');P(x+5,y+h+4,1,3,'#263238');P(x+14,y+h+4,1,3,'#263238');
   P(x+w-10,y+h-6,7,6,'#6d4c41');blob(x+w-7,y+h-9,4,4,'#43a047');}
-function drawBuilding(B,t,n){if(B.construct){drawGarage(B,t);return}if(B.bank){drawBank(B,t,n);return}if(B.office){drawOffice(B,t,n);return}const x=B.x*T,y=B.y*T,w=B.w*T,h=B.h*T;
+function drawBuilding(B,t,n){if(B.outbreak){drawOutbreak(B,t,n);return}if(B.construct){drawGarage(B,t);return}if(B.bank){drawBank(B,t,n);return}if(B.office){drawOffice(B,t,n);return}const x=B.x*T,y=B.y*T,w=B.w*T,h=B.h*T;
   P(x+2,y+h-2,w+2,4,'rgba(0,0,0,.18)');
   P(x,y+14,w,h-14,B.wall);for(let k=y+20;k<y+h-4;k+=6)P(x,k,w,1,B.wallD);P(x,y+h-4,w,4,B.wallD);P(x,y+14,2,h-14,B.wallD);P(x+w-2,y+14,2,h-14,B.wallD);
   if(B.dish){const mx=x+w/2;P(mx-1,y-20,3,20,'#607d8b');blob(mx,y-22,9,3,'#cfd8dc');blob(mx,y-23,7,2,'#eceff1');P(mx-1,y-28,2,6,'#90a4ae');P(mx-1,y-30,2,2,Math.sin(t*5)>0?'#ff1744':'#7f0000')}
@@ -631,6 +687,7 @@ const LOOKS={
   banker:{skin:'#c68642',skinD:'#a86d33',hair:'#1b1b1b',top:'#2f7d5a',topD:'#215c41',bottom:'#263238',style:'short',mus:1,bg:'#d7f5e4'},
   analyst:{skin:'#f1c27d',skinD:'#d9a660',hair:'#3e2723',top:'#546e7a',topD:'#37474f',bottom:'#263238',style:'bun',acc:'goggles',bg:'#e0f2f1'},
   mech:{skin:'#e8b98f',skinD:'#cc9c72',hair:'#4a2c1a',top:'#455a64',topD:'#37474f',bottom:'#263238',style:'short',acc:'goggles',bg:'#ffe0b2'},
+  engineer:{skin:'#d9a066',skinD:'#bf8650',hair:'#2b1a10',top:'#ff9800',topD:'#ef6c00',bottom:'#37474f',style:'short',acc:'hardhat',bg:'#fff3c4'},
   marshal:{skin:'#c68642',skinD:'#a86d33',hair:'#111',top:'#ff7043',topD:'#e64a19',bottom:'#333',style:'short',acc:'post',bg:'#ffe0e0'},
   arch:{skin:'#f1c27d',skinD:'#d9a660',hair:'#7b4a2a',top:'#6a4c93',topD:'#523a73',bottom:'#3e2f5c',style:'long',acc:'shawl',bg:'#ece0ff'},
   post:{skin:'#a0663e',skinD:'#845130',hair:'#222',top:'#1e4fa3',topD:'#163a7a',bottom:'#16306b',style:'short',acc:'post',bg:'#d3e6ff'}
@@ -697,6 +754,7 @@ function person(g,ox,oy,o,dir,frame,opt){opt=opt||{};const pg=G;G=g;
   const acc=o.acc;
   if(acc==='scarf'){if(!side)R(4,12,8,2,'#ffca28');else R(5,12,6,2,'#ffca28');if(dir==='down')R(9,14,2,3,'#ffca28')}
   if(acc==='shawl'){if(!side)R(3,12,10,3,'#d4a24c');else R(5,12,6,3,'#d4a24c');if(dir==='down'){R(5,7,3,1,'#5d4037');R(8,7,3,1,'#5d4037');R(6,7,1,1,'#bfe3ff');R(9,7,1,1,'#bfe3ff')}}
+  if(acc==='hardhat'){R(4,0,8,3,'#fdd835');R(5,0,6,1,'#fff59d');R(3,3,10,1,'#f9a825');if(dir==='down')R(4,16,8,1,'#eeeeee')}
   if(acc==='goggles'){if(dir==='down'){R(4,4,8,1,'#5a3a1a');R(5,3,2,2,'#8fd3ff');R(9,3,2,2,'#8fd3ff');R(5,14,6,5,'#8d6e4c');R(7,15,2,1,'#c0c0c0')}else if(side){R(5,4,7,1,'#5a3a1a');R(9,3,2,2,'#8fd3ff')}else R(3,4,10,1,'#5a3a1a')}
   if(acc==='hat'){R(4,0,8,2,'#2e5e3e');R(2,2,12,1,'#1f4a2e');R(5,-1,6,1,'#2e5e3e');R(flip?4:11,-3,1,3,'#e53935');R(flip?5:12,-4,1,2,'#ef5350')}
   if(acc==='turban'){R(4,0,8,3,'#ffd54f');R(3,1,10,2,'#ffca28');R(7,0,2,2,'#e53935');if(dir==='down')R(4,15,8,4,'#fff3e0')}
@@ -743,6 +801,9 @@ const NPCS=[
  {id:'mech',name:'The Mechanic',where:'Garage',tx:9,ty:31,look:LOOKS.mech,
   lines:[['n','Hard hats on, traveller! Ayub\u2019s garage is still under construction.'],['n','He\u2019s building something called Forge Your Bike in here. It\u2019s coming soon!'],['n','No peeking under the tarp. Check back later.']],
   title:'🚧 The Garage: Coming Soon',panel:htmlForge},
+ {id:'engineer',name:'The Site Engineer',where:'OutbreakRoots Site',tx:17,ty:44,look:LOOKS.engineer,
+  lines:[['n','Hard hats on, traveller! This is the OutbreakRoots site, Ayub\u2019s next big build.'],['n','Every week India publishes outbreak reports as PDFs. That conveyor will feed them in, and an AI will work out why and where each outbreak happened.'],['n','Weddings, temple feasts, school meals, a dodgy water tank like that one. Vector search will even spot brand-new patterns.'],['n','The blueprint\u2019s done and it\u2019s under construction now. Here\u2019s the plan.']],
+  title:'🏗️ OutbreakRoots: Under Construction',panel:htmlOutbreak},
  {id:'marshal',name:'The Race Marshal',where:'F1 Track',tx:17,ty:31,look:LOOKS.marshal,
   lines:[['n','Lights out and away we go! Ayub analyses every lap on this track, traveller.'],['n','See those computers in the Race Data Lab? That\u2019s where every lap becomes data.'],['n','Win rates, poles, standings and stints, all crunched into Power BI dashboards.']],
   title:'🏁 F1 Track: Data Dashboards',panel:htmlF1},
@@ -1140,7 +1201,7 @@ const flies=Array.from({length:40},(_,i)=>{seed=100+i*13;return{x:20+rnd()*440,y
    ============================================================ */
 const lc=document.createElement('canvas');lc.width=W;lc.height=H;const lx=lc.getContext('2d');
 const PF={W:'101101101111101',F:'111100110100100',G:'011100101101011',Y:'101101010010010',M:'101111111101101',D:'110101101101110',H:'101101111101101','1':'010110010010111',' ':'000000000000000',A:'010101111101101',B:'110101110101110',C:'011100100100011',E:'111100110100111',I:'111010010010111',J:'001001001101010',K:'101101110101101',L:'100100100100111',N:'101111111111101',O:'010101101101010',P:'110101110100100',R:'110101110101101',S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',X:'101101010101101'};
-const SIGNS=[['CONTACT',392,257],['EXPERIENCE',368,25],['SKILLS',88,235],['LEVELS',412,166],['ABOUT',192,160],['AYUB HOME',96,33],['GARDEN',240,20],['PROJECTS DISTRICT',240,262],['FORGE YOUR BIKE',96,433],['COMING SOON',96,418,'#d9473b','#fff'],['INTERVIEW HALL',96,529],['RUPEEPLAN BANK',336,337],['LEADLINE RADAR',96,337],['F1 TRACK',368,444],['RACE DATA LAB',372,552]];
+const SIGNS=[['CONTACT',392,257],['EXPERIENCE',368,25],['SKILLS',88,235],['LEVELS',412,166],['ABOUT',192,160],['AYUB HOME',96,33],['GARDEN',240,20],['PROJECTS DISTRICT',240,262],['FORGE YOUR BIKE',96,433],['COMING SOON',96,418,'#d9473b','#fff'],['INTERVIEW HALL',96,529],['RUPEEPLAN BANK',336,337],['LEADLINE RADAR',96,337],['F1 TRACK',368,444],['RACE DATA LAB',372,552],['OUTBREAKROOTS',344,617],['UNDER CONSTRUCTION',344,605,'#d9473b','#fff'],['BUILD PLAN',164,628]];
 function drawSigns(){for(const [txt,cx,y,sb,sf] of SIGNS){const w=txt.length*4+5,x=Math.round(cx-w/2);
   P(x+1,y+1,w,9,'rgba(0,0,0,.3)');P(x,y,w,9,'#3a2c4a');P(x+1,y+1,w-2,7,sb||'#fff3d6');
   [...txt].forEach((ch,i)=>{const m=PF[ch];for(let k=0;k<15;k++)if(m[k]==='1')P(x+3+i*4+k%3,y+2+(k/3|0),1,1,sf||'#3a2c4a')})}}
@@ -1205,7 +1266,7 @@ function render(t){if(house){drawRoom(t,true);return}if(pscene){drawPigeonScene(
   const CT=phase==='exit'?ay:PL;const tx=VW>=W?-(VW-W)/2:Math.max(0,Math.min(W-VW,CT.x-VW/2)),ty=VH>=H?-(VH-H)/2:Math.max(0,Math.min(H-VH,CT.y-12-VH/2));
   if(!cam.init){cam.x=tx;cam.y=ty;cam.init=1}else{cam.x+=(tx-cam.x)*0.12;cam.y+=(ty-cam.y)*0.12}
   ctx.setTransform(1,0,0,1,-Math.round(cam.x),-Math.round(cam.y));
-  const na=PL.y>20*T?1:0;if(na!==area){area=na;if(na)earn('district');toast(na?'📍 PROJECTS DISTRICT<br><span style="font-family:VT323,monospace;font-size:20px">Interview Hall, RupeePlan Bank, LeadLine Radar, F1 track and a garage</span>':'📍 TOWN SQUARE',2400)}
+  const na=PL.y>20*T?1:0;if(na!==area){area=na;if(na)earn('district');toast(na?'📍 PROJECTS DISTRICT<br><span style="font-family:VT323,monospace;font-size:20px">Interview Hall, RupeePlan Bank, LeadLine Radar, F1 track, a garage and the OutbreakRoots site</span>':'📍 TOWN SQUARE',2400)}
   ctx.drawImage(bg,0,0);
   // pond shimmer
   for(let k=0;k<4;k++){const ph=(t*0.5+k*0.27)%1;P(398+k*10+Math.sin(t+k)*3,186+k%2*6,4,1,`rgba(255,255,255,${0.6*Math.sin(ph*Math.PI)})`)}

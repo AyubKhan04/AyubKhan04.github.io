@@ -252,9 +252,9 @@ const PROJECTS=[
    tech:['Python','LangGraph','Ollama','sentence-transformers','FAISS','DuckDB','pdfplumber','HDBSCAN','GitHub Actions','pytest']},
   {key:'forge',name:'Forge Your Bike',status:'Coming soon',cls:'b-soon',soon:1,
    points:['A new build is under wraps in the garage. Check back soon!'],tech:[]},
-  {key:'f1',name:'F1 Data Analytics Dashboards',status:'Complete',cls:'b-done',
-   points:['Python and SQL pipelines that clean, validate and join race, driver and lap data from multiple CSV and API sources','Interactive Power BI dashboards on driver win rates, pole positions, standings and stint performance','Dynamic DAX measures, slicers and drill-downs'],
-   tech:['Power BI','DAX','Power Query','Python','SQL']}
+  {key:'f1',name:'F1 Data Analytics Dashboards',status:'Deployed',cls:'b-live',
+   points:['Python and SQL pipelines that clean, validate and join race, driver and lap data from multiple CSV and JSON files','Interactive Power BI dashboards on driver win rates, pole positions, standings and stint performance','Dynamic DAX measures, slicers and drill-downs'],
+   tech:['Power BI','DAX','Power Query','Python','SQL','Streamlit']}
 ];
 
 const EXP={
@@ -806,7 +806,7 @@ const NPCS=[
   lines:[['n','Hard hats on, traveller! This is the OutbreakRoots site, Ayub\u2019s next big build.'],['n','Every week India publishes outbreak reports as PDFs. That conveyor will feed them in, and an AI will work out why and where each outbreak happened.'],['n','Weddings, temple feasts, school meals, a dodgy water tank like that one. Vector search will even spot brand-new patterns.'],['n','The blueprint\u2019s done and it\u2019s under construction now. Here\u2019s the plan.']],
   title:'🏗️ OutbreakRoots: Under Construction',panel:htmlOutbreak},
  {id:'marshal',name:'The Race Marshal',where:'F1 Track',tx:17,ty:31,look:LOOKS.marshal,
-  lines:[['n','Lights out and away we go! Ayub analyses every lap on this track, traveller.'],['n','See those computers in the Race Data Lab? That\u2019s where every lap becomes data.'],['n','Win rates, poles, standings and stints, all crunched into Power BI dashboards.']],
+  lines:[['n','Lights out and away we go! Ayub analyses every lap on this track, traveller.'],['n','See those computers in the Race Data Lab? That\u2019s where every lap becomes data.'],['n','Win rates, poles, standings and stints, all crunched into Power BI dashboards and a live Streamlit app.']],
   title:'🏁 F1 Track: Data Dashboards',panel:htmlF1},
  {id:'interviewer',name:'The Interviewer',where:'Interview Hall',tx:10,ty:36,look:LOOKS.arch,
   lines:[['n','Welcome to the Interview Hall, traveller! Ayub built an AI that interviews people right here.'],['n','It runs practice rounds and a full mock hiring process, asks follow-ups, scores every answer and emails feedback.']],

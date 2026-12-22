@@ -220,7 +220,7 @@ const LINKS={
   leadline:{live:'https://leadline---credit-stress-radar-8avhl3wzgvqketc4p37fwt.streamlit.app/',github:'https://github.com/AyubKhan04/LeadLine---credit-stress-radar'},
   forge:{live:'',github:''},
   outbreak:{live:'',github:''},
-  f1:{live:'https://f1-drivers-analytics.streamlit.app/',github:'https://github.com/AyubKhan04/F1-drivers-analytics'},
+  f1:{live:'',github:''},
   cv:'Ayub_Khan_Resume.pdf',
   counter:'https://hits.sh/ayubkhan04.github.io.svg',   // free visit counter, no signup or cookies (leave empty to turn it off)
   email:'ayubmkkhan1@gmail.com',
@@ -252,9 +252,9 @@ const PROJECTS=[
    tech:['Python','LangGraph','Ollama','sentence-transformers','FAISS','DuckDB','pdfplumber','HDBSCAN','GitHub Actions','pytest']},
   {key:'forge',name:'Forge Your Bike',status:'Coming soon',cls:'b-soon',soon:1,
    points:['A new build is under wraps in the garage. Check back soon!'],tech:[]},
-  {key:'f1',name:'F1 Data Analytics Dashboards',status:'Deployed',cls:'b-live',
-   points:['Python and SQL pipelines that clean, validate and join race, driver and lap data from multiple CSV and JSON files','Interactive Power BI dashboards on driver win rates, pole positions, standings and stint performance','Dynamic DAX measures, slicers and drill-downs'],
-   tech:['Power BI','DAX','Power Query','Python','SQL','Streamlit']}
+  {key:'f1',name:'F1 Data Analytics Dashboards',status:'Complete',cls:'b-done',
+   points:['Python and SQL pipelines that clean, validate and join race, driver and lap data from multiple CSV and API sources','Interactive Power BI dashboards on driver win rates, pole positions, standings and stint performance','Dynamic DAX measures, slicers and drill-downs'],
+   tech:['Power BI','DAX','Power Query','Python','SQL']}
 ];
 
 const EXP={
@@ -806,7 +806,7 @@ const NPCS=[
   lines:[['n','Hard hats on, traveller! This is the OutbreakRoots site, Ayub\u2019s next big build.'],['n','Every week India publishes outbreak reports as PDFs. That conveyor will feed them in, and an AI will work out why and where each outbreak happened.'],['n','Weddings, temple feasts, school meals, a dodgy water tank like that one. Vector search will even spot brand-new patterns.'],['n','The blueprint\u2019s done and it\u2019s under construction now. Here\u2019s the plan.']],
   title:'🏗️ OutbreakRoots: Under Construction',panel:htmlOutbreak},
  {id:'marshal',name:'The Race Marshal',where:'F1 Track',tx:17,ty:31,look:LOOKS.marshal,
-  lines:[['n','Lights out and away we go! Ayub analyses every lap on this track, traveller.'],['n','See those computers in the Race Data Lab? That\u2019s where every lap becomes data.'],['n','Win rates, poles, standings and stints, all crunched into Power BI dashboards and a live Streamlit app.']],
+  lines:[['n','Lights out and away we go! Ayub analyses every lap on this track, traveller.'],['n','See those computers in the Race Data Lab? That\u2019s where every lap becomes data.'],['n','Win rates, poles, standings and stints, all crunched into Power BI dashboards.']],
   title:'🏁 F1 Track: Data Dashboards',panel:htmlF1},
  {id:'interviewer',name:'The Interviewer',where:'Interview Hall',tx:10,ty:36,look:LOOKS.arch,
   lines:[['n','Welcome to the Interview Hall, traveller! Ayub built an AI that interviews people right here.'],['n','It runs practice rounds and a full mock hiring process, asks follow-ups, scores every answer and emails feedback.']],
@@ -1103,11 +1103,22 @@ addEventListener('keydown',e=>{if(document.body.classList.contains('classic'))re
   if(e.key==='Escape'&&D.on){D.i=D.lines.length;D.typing=false;advance()}});
 addEventListener('keyup',e=>{const k=KMAP[e.code];if(k)keys[k]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
+const ZONES=[[3,2,8,4,'ayub',5,6],[20,1,25,4,'quest',22,5],[3,15,7,18,'merchant',5,15],[10,11,12,12,'story',11,13],[23,10,28,13,'trainer',23,10],[21,15,27,18,'post',20,17],
+  [4,10,7,11,'pigeons',5,13],[3,26,9,30,'mech',6,31],[3,32,9,36,'interviewer',6,37],[17,20,24,24,'banker',20,25],[3,20,8,24,'analyst',6,25],[16,26,28,35,'marshal',16,31],[18,36,27,37,'marshal',16,31],
+  [17,38,27,43,'engineer',21,44],[8,40,11,42,'engineer',10,43]];
+const npcById=id=>id==='pigeons'?PIG:NPCS.find(n=>n.id===id);
+function zoneAt(wx,wy){const gx=wx/T|0,gy=(wy+6)/T|0;return ZONES.find(z=>gx>=z[0]&&gx<=z[2]&&gy>=z[1]&&gy<=z[3])}
+function npcAt(wx,wy){return [...NPCS,PIG].find(n=>!n.follow&&wx>n.x-11&&wx<n.x+11&&wy>n.y-30&&wy<n.y+4)}
+function visit(z){const npc=npcById(z[4]);if(!npc)return false;const fx=z[5],fy=z[6];
+  if(Math.abs((PL.x/T|0)-fx)<=1&&Math.abs(((PL.y-2)/T|0)-fy)<=1){talk(npc);return true}
+  const path=findPath(n=>Math.abs(n[0]-fx)<=1&&Math.abs(n[1]-fy)<=1);if(path){target={path,i:0,npc,bld:[fx*T+8,fy*T+10],stuck:0};return true}return false}
+c.addEventListener('pointermove',e=>{if(phase!=='play'||busy||D.on){c.style.cursor='';return}const r=c.getBoundingClientRect(),wx=(e.clientX-r.left)/r.width*VW+cam.x,wy=(e.clientY-r.top)/r.height*VH+cam.y;c.style.cursor=(npcAt(wx,wy)||zoneAt(wx,wy))?'pointer':''});
 c.addEventListener('pointerdown',e=>{e.preventDefault();if(phase!=='play')return;c.focus({preventScroll:true});
   if(D.on){advance();return}if(busy)return;
   const r=c.getBoundingClientRect(),wx=(e.clientX-r.left)/r.width*VW+cam.x,wy=(e.clientY-r.top)/r.height*VH+cam.y;
-  const hit=[...NPCS,PIG].find(n=>wx>n.x-11&&wx<n.x+11&&wy>n.y-30&&wy<n.y+4);
-  if(hit){if(near===hit)talk(hit);else{const path=findPath(n=>{const cx=n[0]*T+8,cy=n[1]*T+10;return Math.hypot(cx-hit.x,(cy-hit.y)*1.1)<30});if(path)target={path,i:0,npc:hit,stuck:0}}}
+  const hit=npcAt(wx,wy),zn=hit?null:zoneAt(wx,wy);
+  if(zn&&visit(zn)){}
+  else if(hit){if(near===hit)talk(hit);else{const path=findPath(n=>{const cx=n[0]*T+8,cy=n[1]*T+10;return Math.hypot(cx-hit.x,(cy-hit.y)*1.1)<30});if(path)target={path,i:0,npc:hit,stuck:0}}}
   else{const gx=wx/T|0,gy=wy/T|0;let path=walkable(gx,gy)?findPath(n=>n[0]===gx&&n[1]===gy):findPath(n=>Math.abs(n[0]-gx)<=1&&Math.abs(n[1]-gy)<=1);if(path)target={path,i:0,stuck:0}}
   tapMark={x:wx,y:wy,t:0.6}});
 
@@ -1147,9 +1158,9 @@ function update(dt,t){
   if(!busy){
     vx=(keys.r?1:0)-(keys.l?1:0);vy=(keys.d?1:0)-(keys.u?1:0);
     if(target&&!vx&&!vy){
-      if(target.npc&&near===target.npc&&target.i>=target.path.length-1){const n=target.npc;target=null;talk(n)}
+      if(target.npc&&!target.bld&&near===target.npc&&target.i>=target.path.length-1){const n=target.npc;target=null;talk(n)}
       else{let wp=target.path[target.i];let tx=wp[0]*T+8,ty=wp[1]*T+10,dx=tx-PL.x,dy=ty-PL.y,d=Math.hypot(dx,dy);
-        if(d<=105*dt+0.5){PL.x=tx;PL.y=ty;target.i++;if(target.i>=target.path.length){const n=target.npc;target=null;if(n)talk(n)}}
+        if(d<=105*dt+0.5){PL.x=tx;PL.y=ty;target.i++;if(target.i>=target.path.length){const n=target.npc;target=null;if(n)talk(n)}else{const w2=target.path[target.i],ex=w2[0]*T+8-PL.x,ey=w2[1]*T+10-PL.y,e2=Math.hypot(ex,ey)||1;vx=ex/e2;vy=ey/e2}}
         else{vx=dx/d;vy=dy/d}}}
   }
   if(vx&&vy){vx*=0.7071;vy*=0.7071}
@@ -1160,7 +1171,7 @@ function update(dt,t){
     if(!blocked(PL.x+vx*sp,PL.y))PL.x+=vx*sp;
     if(!blocked(PL.x,PL.y+vy*sp))PL.y+=vy*sp;
     const moved=Math.hypot(PL.x-ox,PL.y-oy);
-    if(target){if(moved<sp*0.3){target.stuck+=dt;if(target.stuck>0.25){if(target.npc&&Math.hypot(target.npc.x-PL.x,target.npc.y-PL.y)<44){const n=target.npc;target=null;talk(n)}else target=null}}else target.stuck=0}
+    if(target){if(moved<sp*0.3){target.stuck+=dt;if(target.stuck>0.25){if(target.npc&&(Math.hypot(target.npc.x-PL.x,target.npc.y-PL.y)<44||(target.bld&&Math.hypot(target.bld[0]-PL.x,target.bld[1]-PL.y)<40))){const n=target.npc;target=null;talk(n)}else target=null}}else target.stuck=0}
     PL.anim+=dt*11;
   }else PL.anim=0;
   if(PL.wave>0)PL.wave-=dt;
@@ -1180,13 +1191,13 @@ function update(dt,t){
     const tg=trail[0];ay.moving=false;if(tg&&PL.moving&&Math.hypot(PL.x-ay.x,PL.y-ay.y)>18){const dx=tg[0]-ay.x,dy=tg[1]-ay.y,d=Math.hypot(dx,dy);if(d>1){const st=Math.min(d,130*dt);ay.x+=dx/d*st;ay.y+=dy/d*st;ay.moving=true;ay.anim=(ay.anim||0)+dt*11;ay.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')}}}
   // nearest npc
   near=null;let best=34;for(const n of [...NPCS,PIG]){if(n.follow)continue;const d=Math.hypot(n.x-PL.x,(n.y-PL.y)*1.1);if(d<best){best=d;near=n}}
-  if(!near&&ay.follow&&!PL.moving&&Math.hypot(ay.x-PL.x,ay.y-PL.y)<40)near=ay;
+  if(!near&&ay.follow&&!PL.moving&&!target&&Math.hypot(ay.x-PL.x,ay.y-PL.y)<40)near=ay;
   const hint=$('hint');
   if(D.on)hint.textContent='Press E, Enter or click to continue';
   else if(near===PIG)hint.textContent='Press E to feed the pigeons';
   else if(near)hint.textContent=`Press E to talk to ${near.name} (${near.where})`;
   if(pscene&&!D.on)hint.textContent='Feeding the pigeons\u2026';
-  else if(!D.on&&!near)hint.textContent='Arrow keys or WASD to walk · E to talk';
+  else if(!D.on&&!near)hint.textContent='Arrow keys or WASD to walk · E to talk · or click a building to visit';
   // particles
   for(const s of smoke){s.p+=dt*0.25;if(s.p>1)s.p-=1}
   if(tapMark){tapMark.t-=dt;if(tapMark.t<=0)tapMark=null}

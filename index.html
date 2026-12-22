@@ -218,7 +218,7 @@ const LINKS={
   mock:{live:'https://ai-based-mock-interviews-murex.vercel.app',github:'https://github.com/AyubKhan04/AI-Based-Mock-Interviews'},
   rupee:{live:'https://rupeeplan.vercel.app',github:'https://github.com/AyubKhan04/RupeePlan'},
   leadline:{live:'https://leadline---credit-stress-radar-8avhl3wzgvqketc4p37fwt.streamlit.app/',github:'https://github.com/AyubKhan04/LeadLine---credit-stress-radar'},
-  forge:{live:'https://rideforge.pages.dev',github:''},   // repo is private: no GitHub button
+  forge:{live:'',github:''},
   outbreak:{live:'',github:''},
   f1:{live:'https://f1-drivers-analytics.streamlit.app/',github:'https://github.com/AyubKhan04/F1-drivers-analytics'},
   cv:'Ayub_Khan_Resume.pdf',
@@ -250,8 +250,8 @@ const PROJECTS=[
   {key:'outbreak',name:'OutbreakRoots',status:'Under construction',cls:'b-soon',soon:1,
    points:['Turns India\u2019s weekly IDSP outbreak reports into a clean dataset of why and where outbreaks happen: weddings, religious gatherings, mid-day meals, water sources and more','A local AI model labels each outbreak\u2019s setting, suspected source and response, with a confidence score and the exact supporting words','Vector search finds similar outbreaks by meaning, flags duplicates and spots new outbreak patterns each week','Runs every Monday on GitHub Actions as a 9-step LangGraph agent workflow, with rule checks, a 200-comment gold test set and a weekly report','Built to cost \u20b90: free GitHub compute, open models on CPU and public data'],
    tech:['Python','LangGraph','Ollama','sentence-transformers','FAISS','DuckDB','pdfplumber','HDBSCAN','GitHub Actions','pytest']},
-  {key:'forge',name:'Forge Your Bike (RideForge)',status:'In progress',cls:'b-soon',noGit:1,
-   points:['A web app for motorcycle owners in India: upload a photo of your bike and Google Gemini names it, for example \u201cHonda CB350 H\u2019ness\u201d','A 3D demo bike: an original retro roadster modelled in CAD, with 25 named parts','Ride parts mode: open up a part such as the engine, or pull the whole bike apart','Customise mode: colours, finishes and 9 swappable extras, from seats and an LED headlight to exhausts, saddlebags and a fly screen','See the demo bike in AR on your phone, with no sign-in'],
+  {key:'forge',name:'Forge Your Bike',status:'Under construction',cls:'b-soon',soon:1,
+   points:['A web app for motorcycle owners in India: upload a photo of your bike and Google Gemini identifies it, for example \u201cHonda CB350 H\u2019ness\u201d','A 3D demo bike: an original retro roadster modelled in CAD, with 25 named parts','Ride parts mode: open up a part such as the engine, or pull the whole bike apart','Customise mode: colours, finishes and 9 swappable extras, from seats and an LED headlight to exhausts, saddlebags and a fly screen','See the bike in AR on your phone, with no sign-in'],
    tech:['TanStack Start','TypeScript','Vite','Google Gemini API','build123d','Blender Python','glTF + Draco','WebXR','Cloudflare Pages']},
   {key:'f1',name:'F1 Data Analytics Dashboards',status:'Deployed',cls:'b-live',
    points:['Python and SQL pipelines that clean, validate and join race, driver and lap data from multiple CSV and JSON files','Interactive Power BI dashboards on driver win rates, pole positions, standings and stint performance','Dynamic DAX measures, slicers and drill-downs'],
@@ -306,10 +306,8 @@ const REPOS=[
  ['RupeePlan','No sign-up, multilingual site with simple investment plans and trip budgets, in English and 22 Indian languages.','TypeScript'],
  ['LeadLine---credit-stress-radar','Early-warning system for household credit stress in Tamil Nadu, with a risk API, map dashboard and AI credit notes.','Python']];
 const htmlRepos=()=>REPOS.map(([n,d,l])=>`<div class="card"><div class="row"><h3>${n.replace(/---/,' · ')}</h3><span class="badge b-done">${l.toUpperCase()}</span></div><p style="margin:6px 0 8px">${d}</p><div class="btns">${linkBtn('https://github.com/AyubKhan04/'+n,'💻 Open repo',1)}</div></div>`).join('')+`<div class="btns" style="margin-top:12px">${linkBtn(LINKS.github,'🐙 All repos on GitHub')}</div>`;
-const FG_STEPS=['Snap a photo of your bike','Gemini names the make and model','A CAD-built 3D bike loads: a picture first, then a light 0.6 MB model, then full detail','Explore its parts, customise it, or see the demo bike in AR'];
-const htmlForge=()=>projCard(PROJECTS.find(p=>p.key==='forge'))+`<div class="card"><h3>🔧 How it works</h3><p class="when">${FG_STEPS.map((x,i)=>`${i+1}. ${x}`).join(' \u2192 ')}</p>
-<p class="when">Honest note: for now every photo opens the same demo roadster. Building a 3D model of your own bike is the next big step.</p></div>
-<div class="card"><h3>🛣️ Roadmap</h3><ul><li>Done: the roadster\u2019s ride parts and customise modes, and the AR demo</li><li>In progress: cruiser and sport bikes</li><li>Next: naked and supersport bikes, then a parts catalogue</li><li>Planned: login and saved builds</li></ul></div>`;
+const FG_STEPS=['Snap a photo of your bike','Gemini names the make and model','A CAD-built 3D bike loads: a picture first, then a light model, then full detail','Explore its parts, customise it, or see it in AR'];
+const htmlForge=()=>projCard(PROJECTS.find(p=>p.key==='forge'))+`<div class="card"><h3>\u{1F527} How it works, once it\u2019s built</h3><p class="when">${FG_STEPS.map((x,i)=>`${i+1}. ${x}`).join(' \u2192 ')}</p><p class="when">It\u2019s under construction in the garage now. Check back to see it go live! \u{1F3CD}\uFE0F</p></div>`;
 const htmlF1=()=>projCard(PROJECTS.find(p=>p.key==='f1'));
 const OB_STEPS=['Collect','Extract','Embed','Label','Validate','Find patterns','Analyse','Write report','Review'];
 const htmlOutbreak=()=>projCard(PROJECTS.find(p=>p.key==='outbreak'))+`<div class="card"><h3>\u{1F3D7}\uFE0F The weekly pipeline, once it\u2019s built</h3><p class="when">${OB_STEPS.map((x,i)=>`${i+1}. ${x}`).join(' \u2192 ')}</p><p class="when">The blueprint is ready and it\u2019s under construction now. Check back to see it go live! \u{1F477}</p></div>`;
@@ -317,7 +315,7 @@ const htmlOutbreak=()=>projCard(PROJECTS.find(p=>p.key==='outbreak'))+`<div clas
 const htmlNext=()=>`<p>Pinned on the board above Ayub\u2019s desk:</p>
 <div class="quest active"><div class="qtag">🎯 NEXT QUEST</div><h3>Land a Data Analyst or AI Engineer role</h3><p class="when">Graduating 2026 from MIT, Anna University, and ready to start.</p></div>
 <div class="quest"><div class="qtag">🏗️ UNDER CONSTRUCTION</div><h3>Build OutbreakRoots</h3><p class="when">An AI pipeline that finds why and where outbreaks happen in India. Being built in the Projects District now.</p></div>
-<div class="quest"><div class="qtag">🏍️ IN THE GARAGE</div><h3>Finish Forge Your Bike (RideForge)</h3><p class="when">Cruiser and sport bikes are next, then login and saved builds.</p></div>
+<div class="quest"><div class="qtag">🏍️ IN THE GARAGE</div><h3>Build Forge Your Bike</h3><p class="when">Under construction. Watch this space!</p></div>
 <div class="quest"><div class="qtag">🛠️ KEEP BUILDING</div><h3>Build better projects in the future instead of boring ones</h3></div>
 <div class="btns" style="margin-top:12px"><button class="btn main" data-act="close">▶ Start exploring</button><a class="btn" href="mailto:${LINKS.email}">✉️ Offer a quest</a><button class="btn" data-act="classic">📄 Classic view</button></div>`;
 const htmlExp=()=>`<div class="quest active"><div class="qtag">⚔️ ACTIVE QUEST</div><h3>${EXP.active.title}</h3><p class="when">${EXP.active.when}</p>
@@ -804,8 +802,8 @@ const NPCS=[
   lines:[['n','Got a letter for Ayub, traveller? All his mail goes through me.'],['n','For anything at all, email him at ayubmkkhan1@gmail.com. That\u2019s the quickest way, and he replies fast!'],['n','Here\u2019s where to reach him. You can grab his CV as well.']],
   title:'📮 Post Office: Contact',panel:htmlContact},
  {id:'mech',name:'The Mechanic',where:'Garage',tx:9,ty:31,look:LOOKS.mech,
-  lines:[['n','Welcome to the garage, traveller! This is where Ayub builds RideForge, his Forge Your Bike project.'],['n','Snap a photo of your motorcycle and it tells you what it is. Then you can pull a 3D bike apart, part by part.'],['n','Swap the seat, mirrors and exhaust, give it a new paint job, and you can even see the demo bike in your room with AR.'],['n','It\u2019s still a work in progress, but the showroom is open. Here\u2019s the spec sheet.'],['n','Want to see another build? Head further south. The OutbreakRoots site is busy!']],
-  title:'🏍️ The Garage: Forge Your Bike',panel:htmlForge},
+  lines:[['n','Hard hats on, traveller! Ayub\u2019s garage is still under construction.'],['n','He\u2019s building Forge Your Bike in here, a web app for motorcycle owners.'],['n','Snap a photo of your motorcycle and it tells you what it is. Then you can pull a 3D bike apart, part by part.'],['n','Swap the seat, mirrors and exhaust, give it a new paint job, and you can even see the demo bike in your room with AR.'],['n','It\u2019s not open yet, but here\u2019s the plan.'],['n','Want to see another build? Head further south. The OutbreakRoots site is busy!']],
+  title:'🚧 The Garage: Under Construction',panel:htmlForge},
  {id:'engineer',name:'The Site Engineer',where:'OutbreakRoots Site',tx:17,ty:44,look:LOOKS.engineer,
   lines:[['n','Hard hats on, traveller! This is the OutbreakRoots site, Ayub\u2019s next big build.'],['n','Every week India publishes outbreak reports as PDFs. That conveyor will feed them in, and an AI will work out why and where each outbreak happened.'],['n','Weddings, temple feasts, school meals, a dodgy water tank like that one. Vector search will even spot brand-new patterns.'],['n','The blueprint\u2019s done and it\u2019s under construction now. Here\u2019s the plan.']],
   title:'🏗️ OutbreakRoots: Under Construction',panel:htmlOutbreak},
@@ -1217,7 +1215,7 @@ const flies=Array.from({length:40},(_,i)=>{seed=100+i*13;return{x:20+rnd()*440,y
    ============================================================ */
 const lc=document.createElement('canvas');lc.width=W;lc.height=H;const lx=lc.getContext('2d');
 const PF={W:'101101101111101',F:'111100110100100',G:'011100101101011',Y:'101101010010010',M:'101111111101101',D:'110101101101110',H:'101101111101101','1':'010110010010111',' ':'000000000000000',A:'010101111101101',B:'110101110101110',C:'011100100100011',E:'111100110100111',I:'111010010010111',J:'001001001101010',K:'101101110101101',L:'100100100100111',N:'101111111111101',O:'010101101101010',P:'110101110100100',R:'110101110101101',S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',X:'101101010101101'};
-const SIGNS=[['CONTACT',392,257],['EXPERIENCE',368,25],['SKILLS',88,235],['LEVELS',412,166],['ABOUT',192,160],['AYUB HOME',96,33],['GARDEN',240,20],['PROJECTS DISTRICT',240,262],['FORGE YOUR BIKE',96,433],['IN PROGRESS',96,418,'#d9473b','#fff'],['INTERVIEW HALL',96,529],['RUPEEPLAN BANK',336,337],['LEADLINE RADAR',96,337],['F1 TRACK',368,444],['RACE DATA LAB',372,552],['OUTBREAKROOTS',344,617],['UNDER CONSTRUCTION',344,605,'#d9473b','#fff'],['BUILD PLAN',164,628]];
+const SIGNS=[['CONTACT',392,257],['EXPERIENCE',368,25],['SKILLS',88,235],['LEVELS',412,166],['ABOUT',192,160],['AYUB HOME',96,33],['GARDEN',240,20],['PROJECTS DISTRICT',240,262],['FORGE YOUR BIKE',96,433],['UNDER CONSTRUCTION',96,418,'#d9473b','#fff'],['INTERVIEW HALL',96,529],['RUPEEPLAN BANK',336,337],['LEADLINE RADAR',96,337],['F1 TRACK',368,444],['RACE DATA LAB',372,552],['OUTBREAKROOTS',344,617],['UNDER CONSTRUCTION',344,605,'#d9473b','#fff'],['BUILD PLAN',164,628]];
 function drawSigns(){for(const [txt,cx,y,sb,sf] of SIGNS){const w=txt.length*4+5,x=Math.round(cx-w/2);
   P(x+1,y+1,w,9,'rgba(0,0,0,.3)');P(x,y,w,9,'#3a2c4a');P(x+1,y+1,w-2,7,sb||'#fff3d6');
   [...txt].forEach((ch,i)=>{const m=PF[ch];for(let k=0;k<15;k++)if(m[k]==='1')P(x+3+i*4+k%3,y+2+(k/3|0),1,1,sf||'#3a2c4a')})}}

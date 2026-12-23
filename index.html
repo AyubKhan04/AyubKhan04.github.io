@@ -117,8 +117,6 @@ ul.plist li{margin:8px 0;padding-left:34px;text-indent:-34px}
 .inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
 .slot{background:var(--panel2);border:3px solid var(--edge);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;cursor:pointer;font-family:'VT323',monospace;font-size:17px;color:var(--ink);padding:6px 2px 4px;min-height:74px;box-shadow:inset -3px -3px 0 var(--shadow)}
 .slot img{width:32px;height:32px;image-rendering:pixelated;margin-bottom:2px}
-.slot .tip{display:none;position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--edge);color:var(--panel);padding:3px 8px;font-size:18px;z-index:3;pointer-events:none}
-.slot:hover .tip,.slot:focus .tip,.slot.show .tip{display:block}
 .xp{display:grid;grid-template-columns:minmax(140px,1fr) auto auto;gap:6px 12px;align-items:center;margin:8px 0 14px}
 .lv{font-family:'Press Start 2P',monospace;font-size:9px;white-space:nowrap}
 .bar{display:flex;gap:3px}
@@ -341,7 +339,7 @@ for(const k in ICONS){const cv=document.createElement('canvas');cv.width=cv.heig
   ICONS[k].m.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.'){g.fillStyle=ICONS[k].p[ch];g.fillRect(x,y,1,1)}}));iconURL[k]=cv.toDataURL()}
 
 const htmlSkills=()=>SKILLS.map(s=>`<div class="cat">${s.cat.toUpperCase()}</div><div class="inv">${s.items.map(it=>
-  `<button class="slot" type="button" aria-label="${it}, ${s.cat}"><img src="${iconURL[s.icon]}" alt=""><span>${it}</span><span class="tip">${s.cat}: ${it}</span></button>`).join('')}</div>`).join('');
+  `<button class="slot" type="button" aria-label="${it}, ${s.cat}"><img src="${iconURL[s.icon]}" alt=""><span>${it}</span></button>`).join('')}</div>`).join('');
 
 const htmlXP=()=>`<div class="xp">${XP.map(([n,l])=>`<div>${n}</div><div class="lv">LV ${l}</div><div class="bar" role="img" aria-label="${n}: level ${l} of 10">${Array.from({length:10},(_,i)=>`<i data-f="${i<l?1:0}"></i>`).join('')}</div>`).join('')}</div>
 <div class="card badgecard"><div class="medal" aria-hidden="true">🏅</div><div><h3>Badge earned</h3>${BADGE.name}<br><span class="when">${BADGE.by} · ${BADGE.when}</span></div></div>`;
@@ -793,7 +791,7 @@ const NPCS=[
    ['n','Perhaps you\u2019re the one who can offer it to him?']],
   title:'📜 Quest Board: Experience',panel:htmlExp},
  {id:'merchant',name:'The Merchant',where:'Market Stall',tx:5,ty:17,look:LOOKS.merchant,
-  lines:[['n','Step right up, traveller! These are Ayub\u2019s skills, sorted into neat little slots.'],['n','Hover or tap any item to see what it is. No coins needed, just a job offer for him!']],
+  lines:[['n','Step right up, traveller! These are Ayub\u2019s skills, sorted into neat little slots.'],['n','Every item is labelled, so have a look around. No coins needed, just a job offer for him!']],
   title:'🎒 Skills Inventory',panel:htmlSkills},
  {id:'trainer',name:'The Trainer',where:'Park',tx:22,ty:10,look:LOOKS.trainer,
   lines:[['n','Hmm. I\u2019ve watched Ayub train in this park for a long time, traveller.'],['n','Here are his levels. He gains XP every week and is still grinding on every one of them.']],
